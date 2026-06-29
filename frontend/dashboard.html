@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Student Management</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="js/guard.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 900px;
+      margin-top: 2rem;
+    }
+
+    .dash-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dash-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+    }
+
+    .dash-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .dash-card h3 {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .dash-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .logout-btn {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      background: rgba(239, 44, 44, 0.2);
+      border: 1px solid rgba(239, 44, 44, 0.4);
+      color: #fca5a5;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: rgba(239, 44, 44, 0.4);
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <button class="logout-btn" onclick="logout()">Logout</button>
+
+  <div class="container d-flex flex-column align-items-center">
+    <div class="auth-header" style="max-width: none;">
+      <h1>Student Management</h1>
+      <p id="welcome-msg">Welcome back, Student!</p>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="dash-card" onclick="goStudents()">
+        <div class="dash-icon">🎓</div>
+        <h3>Students</h3>
+        <p>Manage student profiles and enrollment</p>
+      </div>
+
+      <div class="dash-card" onclick="goAttendance()">
+        <div class="dash-icon">📅</div>
+        <h3>Attendance</h3>
+        <p>Track student daily presence</p>
+      </div>
+
+      <div class="dash-card" onclick="goMarks()">
+        <div class="dash-icon">📊</div>
+        <h3>Marks</h3>
+        <p>View and manage academic results</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // Restore Dashboard specific logic
+    const userString = localStorage.getItem("user");
+    if (userString) {
+      const user = JSON.parse(userString);
+      document.getElementById("welcome-msg").innerText = `Welcome back, ${user.name || 'Student'}!`;
+    }
+
+    function goStudents() { window.location.href = "students.html"; }
+    function goAttendance() { window.location.href = "attendance.html"; }
+    function goMarks() { window.location.href = "marks.html"; }
+
+    function logout() {
+      localStorage.removeItem("access_token");
+      localStorage.removeItem("user");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+
+</html>
